@@ -29,7 +29,7 @@ jobs:
 
       - name: Build RustTattooDrawer.exe
         run: |
-          pyinstaller --noconfirm --onefile --windowed --name RustTattooDrawer --hidden-import cv2 --hidden-import numpy --hidden-import PIL tattoo_drawer.py
+          pyinstaller --noconfirm --onefile --windowed --name RustTattooDrawer --hidden-import cv2 --hidden-import numpy --hidden-import PIL --hidden-import PIL.ImageGrab --hidden-import palette tattoo_drawer.py
 
       - name: Upload Windows build artifact
         uses: actions/upload-artifact@v4
