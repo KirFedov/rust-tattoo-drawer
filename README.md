@@ -1,14 +1,41 @@
-# Rust Tattoo Drawer
+**English** | [Русский](README_RU.md)
 
-Простой авто-рисовальщик татуировок для Rust: вы выбираете любую картинку, накладываете полупрозрачную рамку прямо поверх тела друга на экране и нажимаете `F6` — скрипт аккуратно прорисовывает эскиз мышкой.
+![Rust Tattoo Drawer](assets/social-preview.png)
 
-## Важное предупреждение
+[![Latest Release](https://img.shields.io/github/v/release/KirFedov/rust-tattoo-drawer?style=flat-square&color=06b6d4)](https://github.com/KirFedov/rust-tattoo-drawer/releases/latest)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11-0078D6?style=flat-square)](https://github.com/KirFedov/rust-tattoo-drawer/releases/latest)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)](LICENSE)
+[![GitHub Stars](https://img.shields.io/github/stars/KirFedov/rust-tattoo-drawer?style=flat-square)](https://github.com/KirFedov/rust-tattoo-drawer/stargazers)
 
-Любая программная эмуляция движений и нажатий мыши поверх игры с **Easy Anti-Cheat (EAC)** используется **на ваш страх и риск**. Перед использованием на основном сервере рекомендуется проверить работу на локальном, творческом или комьюнити-сервере, где такие инструменты разрешены правилами.
+A free, open-source **Rust tattoo auto-drawer** built for the **Skin Deep Tattoo Chair** update on Windows.  
+Load any image or stencil, drag the translucent positioning overlay onto your friend's character inside Rust, and press `F6` — the tool automatically traces clean, fine-brush strokes using native Win32 input.
 
-## Установка
+---
 
-**Требования:** Windows 10/11, Python 3.10+ (с установленным Tkinter).
+## Features
+
+- **Translucent Positioning Overlay** — drag and resize the topmost wireframe window directly over Rust (`Borderless` or `Windowed` mode) to align and scale your tattoo before drawing.
+- **Three Vectorization Modes:**
+  - **Sketch (`Ч/Б эскиз`)** — traces crisp outlines of black-and-white tattoo flash, tribal art, and text (supports transparent PNG stencils).
+  - **Edges (`Контуры`)** — extracts Canny line-art from photos or colored illustrations.
+  - **Hatch Fill (`Заливка штриховкой`)** — traces outlines plus horizontal scanline hatching for solid blackwork and bold lettering.
+- **Shortest-Path Stroke Ordering** — greedy nearest-neighbor sorting minimizes empty cursor travel between strokes.
+- **DPI-Aware Win32 `SendInput` Engine** — accurate pixel-to-virtual-desktop mapping across 100%/125%/150%+ Windows display scaling and multi-monitor setups.
+- **Instant Emergency Abort (`ESC` / `F8`)** — stops immediately and guarantees the left mouse button is released on exit.
+
+---
+
+## Download (No Python Required)
+
+1. Go to the latest release page: [**Download RustTattooDrawer.exe**](https://github.com/KirFedov/rust-tattoo-drawer/releases/latest)
+2. Download `RustTattooDrawer.exe` and double-click to run.
+
+---
+
+## Run from Source
+
+**Requirements:** Windows 10/11, Python 3.10+ (with Tkinter).
 
 ```powershell
 git clone https://github.com/KirFedov/rust-tattoo-drawer.git
@@ -17,26 +44,41 @@ python -m venv .venv
 .venv\Scripts\pip install -r requirements.txt
 ```
 
-## Запуск
+Launch with [`run.bat`](run.bat) or:
 
-1. Откройте файл [`run.bat`](run.bat) двойным кликом (или запустите `.venv\Scripts\python.exe tattoo_drawer.py`).
-2. В настройках графики Rust выберите режим экрана **«Без рамки» (Borderless)** или **«Оконный» (Windowed)** — в обычном полноэкранном режиме (Fullscreen) рамка наложения поверх игры отображаться не сможет.
+```powershell
+.venv\Scripts\python.exe tattoo_drawer.py
+```
 
-## Пошаговая инструкция
+---
 
-1. Посадите друга в кресло татуировщика (**Tattoo Chair**) и начните сеанс татуировки.
-2. В интерфейсе игры выберите **самую тонкую кисть** и нужный цвет чернил.
-3. В окне **Rust Tattoo Drawer** нажмите **«Выбрать картинку...»** и загрузите эскиз (`PNG`, `JPG`, `WEBP`, `BMP`).
-4. Подберите режим и ползунки по предпросмотру:
-   - **Ч/Б эскиз (контуры тёмного)** — лучший выбор для готовых ч/б эскизов, трафаретов, трайблов и надписей.
-   - **Контуры (для любых картинок/фото)** — выделяет линии на цветных картинках и фотографиях.
-   - **Заливка штриховкой** — обводит контур и закрашивает тёмные области тонкими горизонтальными штрихами.
-5. Перетащите полупрозрачную рамку на нужное место на теле друга и потяните за нижний правый угол (`◢`), чтобы подогнать размер.
-6. Нажмите **`F6`** (можно прямо из окна игры!) — рамка автоматически скроется и начнётся рисование.
-7. Для **мгновенной остановки** в любой момент нажмите **`ESC`** или **`F8`**.
+## How to Use
 
-## Советы по настройке
+1. In Rust video settings, switch screen mode to **Borderless** or **Windowed** (exclusive Fullscreen prevents overlays from appearing on top of the game).
+2. Have your friend sit in a **Tattoo Chair** and start the tattoo session.
+3. Select the **thinnest brush** and desired ink color in Rust.
+4. Click **«Выбрать картинку...»** in Rust Tattoo Drawer to load a `PNG`, `JPG`, `WEBP`, or `BMP` design.
+5. Adjust the mode, threshold, and line simplification sliders while checking the live stroke preview.
+6. Drag the translucent overlay window onto your friend's body and resize it from the bottom-right corner (`◢`).
+7. Press **`F6`** (works directly from inside Rust) — the overlay automatically hides and drawing begins.
+8. Press **`ESC`** or **`F8`** at any time to abort immediately.
 
-- **Если линии рвутся или пропускаются точки:** увеличьте ползунок **«Задержка шага (мс)»** с `4` до `6–10` мс.
-- **Если штрихов слишком много и рисуется долго:** увеличьте **«Упрощение линий (px)»** (например, до `2.0–3.0`) или увеличьте **«Шаг штриховки (px)»** в режиме заливки.
-- **Если рисунок слишком бледный или захватывает лишний фон:** подвигайте **«Порог / чувствительность»**.
+---
+
+## Tips & Troubleshooting
+
+- **Broken lines or skipped dots:** Increase **Step Delay (ms)** (`Задержка шага`) from `4` to `6–10` ms.
+- **Too many strokes / slow drawing:** Increase **Line Simplification (px)** (`Упрощение линий`) to `2.0–3.0`, or increase **Hatch Spacing (px)** (`Шаг штриховки`) in Hatch mode.
+- **Faint output or background noise:** Tune the **Threshold / Sensitivity** (`Порог / чувствительность`) slider.
+
+---
+
+## Disclaimer
+
+Using automated mouse-input utilities alongside games protected by **Easy Anti-Cheat (EAC)** is at your **own risk**. Always check server rules and test on a local, creative, or community server first.
+
+---
+
+## License
+
+Licensed under the [MIT License](LICENSE).
